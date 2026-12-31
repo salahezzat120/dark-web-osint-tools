@@ -11,8 +11,6 @@
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
 [![PRs](https://img.shields.io/badge/PRs-Welcome-7c3aed?style=for-the-badge&logo=github&logoColor=white)](CONTRIBUTING.md)
 
-🌐 **[Open the interactive directory](https://salahezzatsalah.github.io/dark-web-osint-tools/)**
-
 </div>
 
 ---
