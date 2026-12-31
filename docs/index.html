@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dark Web OSINT Tools — Curated Directory</title>
+<meta name="description" content="A curated, searchable directory of open-source tools for dark web OSINT: search engines, onion scanners, crawlers and threat intel." />
+<meta property="og:title" content="Dark Web OSINT Tools — Curated Directory" />
+<meta property="og:description" content="Searchable directory of open-source dark web OSINT tools." />
+<meta property="og:image" content="logo.png" />
+<link rel="icon" type="image/png" href="logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#05070d; --bg2:#0a0f1c; --card:#0d1424; --card-hover:#111b30;
+    --line:rgba(120,160,255,.14); --line-hot:rgba(255,107,0,.5);
+    --text:#eaf1ff; --muted:#8b9ab8;
+    --orange:#ff6b00; --orange2:#ff9a3d; --cyan:#22d3ee; --blue:#3b82f6;
+    --green:#22c55e; --purple:#a78bfa; --pink:#f472b6;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.55;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  /* animated background */
+  .bg-grid{
+    position:fixed; inset:0; z-index:-2;
+    background-image:
+      linear-gradient(rgba(34,211,238,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(34,211,238,.045) 1px,transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 40%,transparent 100%);
+  }
+  .glow{position:fixed; border-radius:50%; filter:blur(110px); z-index:-1; pointer-events:none; opacity:.5}
+  .glow.a{width:520px;height:520px;background:rgba(255,107,0,.28);top:-180px;left:-120px}
+  .glow.b{width:600px;height:600px;background:rgba(34,211,238,.18);top:120px;right:-220px}
+  .glow.c{width:500px;height:500px;background:rgba(124,58,237,.16);bottom:-200px;left:30%}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px); background:rgba(5,7,13,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1180px;margin:0 auto;padding:0 22px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:16px;color:var(--text);text-decoration:none}
+  .brand img{width:34px;height:34px;border-radius:9px;background:#000;border:1px solid var(--line)}
+  .brand span em{color:var(--orange);font-style:normal}
+  .nav-links{display:flex;gap:22px;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .15s}
+  .nav-links a:hover{color:var(--text)}
+  .btn-gh{
+    display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(135deg,var(--orange),var(--orange2));
+    color:#120800;font-weight:700;font-size:13px;padding:9px 16px;border-radius:10px;
+    text-decoration:none;box-shadow:0 6px 20px rgba(255,107,0,.28);
+  }
+  .btn-gh:hover{filter:brightness(1.08)}
+
+  /* ===== HERO ===== */
+  header.hero{padding:76px 0 48px;text-align:center;position:relative}
+  .hero-logo{
+    width:172px;height:172px;border-radius:36px;object-fit:cover;
+    border:1px solid rgba(255,107,0,.35);
+    box-shadow:0 0 0 1px rgba(34,211,238,.15),0 24px 70px rgba(255,107,0,.22),0 0 90px rgba(34,211,238,.12);
+    background:#000;
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;margin:26px 0 16px;
+    padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;
+    border:1px solid var(--line);background:rgba(13,20,36,.8);color:var(--muted);
+  }
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  h1{
+    font-size:clamp(34px,6vw,62px);font-weight:900;letter-spacing:-.035em;line-height:1.05;
+    background:linear-gradient(135deg,#fff 20%,var(--orange2) 55%,var(--cyan) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{max-width:640px;margin:18px auto 0;color:var(--muted);font-size:16.5px}
+  .hero-stats{display:flex;justify-content:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+  .stat{
+    background:rgba(13,20,36,.75);border:1px solid var(--line);border-radius:14px;
+    padding:12px 22px;min-width:112px;
+  }
+  .stat b{display:block;font-size:22px;font-weight:800;color:var(--text)}
+  .stat span{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+
+  /* ===== CONTROLS ===== */
+  .controls{display:flex;flex-direction:column;gap:14px;margin:34px 0 10px}
+  .search-row{display:flex;gap:10px;align-items:center}
+  .search-box{
+    position:relative;flex:1;
+  }
+  .search-box svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+  #search{
+    width:100%;padding:15px 16px 15px 46px;border-radius:14px;border:1px solid var(--line);
+    background:rgba(10,15,28,.9);color:var(--text);font-size:15px;font-family:inherit;outline:none;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  #search::placeholder{color:#5d6b88}
+  #search:focus{border-color:rgba(34,211,238,.55);box-shadow:0 0 0 4px rgba(34,211,238,.12)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    border:1px solid var(--line);background:rgba(13,20,36,.8);color:var(--muted);
+    padding:8px 15px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;
+    transition:all .15s;font-family:inherit;
+  }
+  .chip:hover{color:var(--text);border-color:rgba(120,160,255,.35)}
+  .chip.active{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#140a00;border-color:transparent;box-shadow:0 4px 16px rgba(255,107,0,.3)}
+  .meta-row{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin:14px 2px 6px}
+  .meta-row b{color:var(--cyan);font-family:'JetBrains Mono',monospace}
+
+  /* ===== GRID ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;margin:18px 0 60px}
+  .card{
+    position:relative;background:linear-gradient(180deg,rgba(17,27,48,.92),rgba(10,15,28,.92));
+    border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px;
+    display:flex;flex-direction:column;gap:12px;
+    transition:transform .18s,border-color .18s,box-shadow .18s;
+    animation:rise .35s both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .card:hover{transform:translateY(-3px);border-color:var(--line-hot);box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,107,0,.12)}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .card-icon{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+    background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.22);flex-shrink:0;
+  }
+  .cat-badge{
+    font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);
+    background:rgba(5,7,13,.6);white-space:nowrap;
+  }
+  .card h3{font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .card p{font-size:13.5px;color:var(--muted);flex:1}
+  .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+  .link-btn{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;
+    text-decoration:none;color:var(--text);padding:7px 11px;border-radius:9px;
+    border:1px solid var(--line);background:rgba(5,7,13,.7);transition:all .15s;
+  }
+  .link-btn:hover{border-color:rgba(34,211,238,.5);color:var(--cyan)}
+  .link-btn.onion{color:var(--orange2);border-color:rgba(255,107,0,.28)}
+  .link-btn.onion:hover{border-color:var(--orange);color:var(--orange)}
+  .copy-btn{
+    cursor:pointer;font-family:inherit;background:rgba(5,7,13,.7);
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;
+    color:var(--muted);padding:7px 10px;border-radius:9px;border:1px solid var(--line);transition:all .15s;
+  }
+  .copy-btn:hover{color:var(--text);border-color:rgba(34,211,238,.5)}
+  .copy-btn.ok{color:var(--green);border-color:rgba(34,197,94,.5)}
+
+  .empty{grid-column:1/-1;text-align:center;padding:56px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
+  .empty b{display:block;color:var(--text);font-size:18px;margin-bottom:6px}
+
+  /* ===== FOOTER ===== */
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:13.5px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+  footer a{color:var(--cyan);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .warn{
+    margin:0 0 30px;padding:14px 18px;border-radius:14px;font-size:13px;
+    border:1px solid rgba(255,107,0,.25);background:rgba(255,107,0,.06);color:#ffd0a8;
+  }
+
+  @media(max-width:720px){
+    .nav-links a:not(.btn-gh){display:none}
+    header.hero{padding:52px 0 34px}
+    .hero-logo{width:128px;height:128px;border-radius:26px}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#">
+      <img src="logo.png" alt="logo" />
+      <span>DarkWeb <em>OSINT</em></span>
+    </a>
+    <div class="nav-links">
+      <a href="#tools">Directory</a>
+      <a href="#about">About</a>
+      <a class="btn-gh" href="https://github.com/salahezzatsalah/dark-web-osint-tools" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        Star on GitHub
+      </a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <img class="hero-logo" src="logo.png" alt="Dark Web OSINT logo" />
+  <div class="pill"><span class="dot"></span> 23 curated tools · open-source · updated 2026</div>
+  <h1>Dark Web OSINT Tools</h1>
+  <p>Search, scan, crawl and investigate hidden services with a hand-picked set of open-source tools. Fast to search, easy to filter.</p>
+  <div class="hero-stats">
+    <div class="stat"><b>23</b><span>Tools</span></div>
+    <div class="stat"><b>5</b><span>Categories</span></div>
+    <div class="stat"><b>100%</b><span>Open source</span></div>
+  </div>
+</header>
+
+<main class="wrap" id="tools">
+  <div class="controls">
+    <div class="search-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search tools, descriptions or links…" autocomplete="off" />
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="meta-row">
+    <span>Showing <b id="count">23</b> tools</span>
+    <span>Click a link to open · <span style="color:var(--orange2)">orange</span> = .onion (needs Tor)</span>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="warn">
+      🛡️ <b>Use responsibly.</b> For authorized security research, threat intelligence and lawful investigation only. Respect local laws, scope and privacy. Never access illegal content.
+    </div>
+    <div class="foot" id="about">
+      <div>
+        Licensed under MIT · Original list by
+        <a href="https://github.com/apurvsinghgautam/dark-web-osint-tools" target="_blank" rel="noopener">Apurv Singh Gautam</a> ·
+        Redesigned by <a href="https://github.com/salahezzatsalah" target="_blank" rel="noopener">Salah Ezzat</a>
+      </div>
+      <div>
+        <a href="https://github.com/salahezzatsalah/dark-web-osint-tools" target="_blank" rel="noopener">View source / contribute →</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const CATS = {
+  search:   { label:"Search engines", icon:"🔎" },
+  links:    { label:"Onion links",    icon:"🧅" },
+  scan:     { label:"Scanning",       icon:"🔬" },
+  crawl:    { label:"Crawling",       icon:"🕸️" },
+  misc:     { label:"Miscellaneous",  icon:"🧿" }
+};
+
+const TOOLS = [
+  { n:"Katana", d:"Search engine for exploring hidden sites on the Tor network.", c:"search", links:[["GitHub","https://github.com/adnane-X-tebbaa/Katana"]] },
+  { n:"OnionSearch", d:"Script that scrapes multiple .onion search engines for a keyword.", c:"search", links:[["GitHub","https://github.com/megadose/OnionSearch"]] },
+  { n:"Darkdump", d:"Command-line tool for searching the deep web via onion sites.", c:"search", links:[["GitHub","https://github.com/josh0xA/darkdump"]] },
+  { n:"Ahmia", d:"Search engine for Tor hidden services, with open-source code.", c:"search", links:[["Website","http://ahmia.fi/"],["GitHub","https://github.com/ahmia/ahmia-site"]] },
+  { n:"Darkus", d:"Python OSINT tool to search .onion v3 sites and gather information.", c:"search", links:[["GitHub","https://github.com/Lucksi/Darkus"]] },
+  { n:"Onion Search Engine", d:"Web search engine for Tor with clearnet and .onion mirrors.", c:"search", links:[["Website","https://onionengine.com/"],["Onion 1","http://kn3hl4xwon63tc6hpjrwza2npb7d4w5yhbzq7jjewpfzyhsd65tm6dad.onion/"],["Onion 2","http://zgphrnyp45suenks3jcscwvc5zllyk3vz4izzw67puwlzabw4wvwufid.onion/"]] },
+  { n:"IACA Dark Web Investigation Support", d:"Toolkit and resource hub for dark web investigations.", c:"search", links:[["Website","https://iaca-darkweb-tools.com/"]] },
+  { n:"The Hidden Wiki", d:"Directory of .onion links and hidden services.", c:"search", links:[["Website","https://4thehidden.wiki/"]] },
+  { n:"Darkfox", d:"OSINT tool for searching and exploring dark web content.", c:"search", links:[["GitHub","https://github.com/aryanguenthner/darkfox"]] },
+
+  { n:"Tor66", d:"Onion search engine and directory of fresh .onion links.", c:"links", links:[["Onion","http://tor66sewebgixwhcqfnp5inzp5x5uohhdy3kvtnyfxc2e5mxiuh34iid.onion/fresh"]] },
+  { n:"TorNode", d:"Directory and search engine for .onion sites.", c:"links", links:[["Onion","http://tornode3tnrtzgqwd3vmxdumucddqfd6zk7icu4wzdwxo5c3zn2xqfqd.onion"]] },
+
+  { n:"Onionscan", d:"Scans Tor hidden services for security issues and information leaks.", c:"scan", links:[["GitHub","https://github.com/s-rah/onionscan"]] },
+  { n:"Onioff", d:"Checks the status and availability of .onion sites over Tor.", c:"scan", links:[["GitHub","https://github.com/k4m4/onioff"]] },
+  { n:"Onion-nmap", d:"Docker setup for scanning .onion hosts with Nmap over Tor.", c:"scan", links:[["GitHub","https://github.com/milesrichardson/docker-onion-nmap"]] },
+
+  { n:"TorBot", d:"Open-source crawler for the Tor network.", c:"crawl", links:[["GitHub","https://github.com/DedSecInside/TorBot"]] },
+  { n:"TorCrawl", d:"Python crawler for extracting data from the Tor network.", c:"crawl", links:[["GitHub","https://github.com/MikeMeliz/TorCrawl.py"]] },
+  { n:"VigilantOnion", d:"Crawler and monitoring tool for .onion sites.", c:"crawl", links:[["GitHub","https://github.com/andreyglauzer/VigilantOnion"]] },
+  { n:"OnionIngestor", d:"OSINT platform for crawling and ingesting onion sites.", c:"crawl", links:[["GitHub","https://github.com/danieleperera/OnionIngestor"]] },
+  { n:"Darc", d:"Dark web crawler written in Python.", c:"crawl", links:[["GitHub","https://github.com/JarryShaw/darc"]] },
+  { n:"Midnight Sea", d:"OSINT crawler for exploring and collecting dark web data.", c:"crawl", links:[["GitHub","https://github.com/RicYaben/midnight_sea"]] },
+  { n:"Prying Deep", d:"Dark web OSINT tool for crawling and gathering intelligence.", c:"crawl", links:[["GitHub","https://github.com/iudicium/pryingdeep"]] },
+
+  { n:"Robin", d:"OSINT tool for exploring and investigating the dark web.", c:"misc", links:[["GitHub","https://github.com/apurvsinghgautam/robin"]] },
+  { n:"DeepDarkCTI", d:"Collection of cyber threat intelligence sources from the deep and dark web.", c:"misc", links:[["GitHub","https://github.com/fastfire/deepdarkCTI"]] }
+];
+
+const grid = document.getElementById("grid");
+const search = document.getElementById("search");
+const chipsEl = document.getElementById("chips");
+const countEl = document.getElementById("count");
+let activeCat = "all";
+
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+
+function buildChips(){
+  const items = [["all","All tools","✨"], ...Object.entries(CATS).map(([k,v])=>[k,v.label,v.icon])];
+  chipsEl.innerHTML = items.map(([k,l,i])=>
+    `<button class="chip${k===activeCat?" active":""}" data-cat="${k}">${i} ${l}</button>`
+  ).join("");
+  chipsEl.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+    activeCat = b.dataset.cat;
+    chipsEl.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active", x===b));
+    render();
+  });
+}
+
+function render(){
+  const q = search.value.trim().toLowerCase();
+  const list = TOOLS.filter(t=>{
+    const okCat = activeCat==="all" || t.c===activeCat;
+    const hay = (t.n+" "+t.d+" "+t.links.map(l=>l[1]).join(" ")+" "+CATS[t.c].label).toLowerCase();
+    return okCat && (!q || hay.includes(q));
+  });
+  countEl.textContent = list.length;
+  if(!list.length){
+    grid.innerHTML = `<div class="empty"><b>No tools found</b>Try a different keyword or category.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map((t,idx)=>{
+    const cat = CATS[t.c];
+    const links = t.links.map(([label,url])=>{
+      const isOnion = url.includes(".onion");
+      return `<a class="link-btn${isOnion?" onion":""}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+    }).join("");
+    const onionUrl = (t.links.find(l=>l[1].includes(".onion"))||[])[1];
+    const copyBtn = onionUrl ? `<button class="copy-btn" data-copy="${esc(onionUrl)}" title="Copy .onion address">⧉ Copy .onion</button>` : "";
+    return `<article class="card" style="animation-delay:${Math.min(idx*25,300)}ms">
+      <div class="card-top">
+        <div class="card-icon">${cat.icon}</div>
+        <span class="cat-badge">${esc(cat.label)}</span>
+      </div>
+      <h3>${esc(t.n)}</h3>
+      <p>${esc(t.d)}</p>
+      <div class="links">${links}${copyBtn}</div>
+    </article>`;
+  }).join("");
+  grid.querySelectorAll(".copy-btn").forEach(btn=>{
+    btn.onclick = async ()=>{
+      const val = btn.dataset.copy;
+      try{ await navigator.clipboard.writeText(val); }catch(e){
+        const ta=document.createElement("textarea"); ta.value=val; document.body.appendChild(ta); ta.select();
+        try{document.execCommand("copy");}catch(_){} ta.remove();
+      }
+      const old = btn.textContent;
+      btn.textContent = "✓ Copied";
+      btn.classList.add("ok");
+      setTimeout(()=>{btn.textContent=old; btn.classList.remove("ok");},1500);
+    };
+  });
+}
+
+search.addEventListener("input", render);
+buildChips();
+render();
+</script>
+</body>
+</html>
